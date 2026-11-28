@@ -148,6 +148,13 @@ body {
   filter: brightness(1.18) saturate(1.06) contrast(1.02);
 }
 
+/* Filters delay LCP paint — keep the grade on desktop only */
+@media (max-width: 991.98px) {
+  .hero__slide img {
+    filter: none;
+  }
+}
+
 /* ========== Header glass ========== */
 .site-header {
   background: rgba(247, 243, 235, 0.86);

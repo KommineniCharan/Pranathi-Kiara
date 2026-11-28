@@ -704,10 +704,37 @@ main#top {
   animation: heroZoomReveal 7.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Soft zoom-out within the cover crop — all breakpoints */
+/* Soft zoom-out within the cover crop — desktop/tablet only (protect mobile LCP paint) */
 @keyframes heroZoomReveal {
   from { transform: scale(1.06); }
   to { transform: scale(1); }
+}
+
+@media (max-width: 991.98px) {
+  /* Instant hero paint — no fade/zoom competing with LCP */
+  .hero__slide {
+    transition: none;
+    will-change: auto;
+  }
+
+  .hero__slide img {
+    transform: none;
+    will-change: auto;
+    filter: none;
+  }
+
+  .hero__slide.is-active img {
+    animation: none;
+  }
+
+  .preloader,
+  .preloader.is-done {
+    transition: none;
+  }
+
+  .preloader.is-done {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2920,7 +2947,7 @@ main#top {
 }
 
 .cta-rail .cta-whatsapp {
-  background: #1fa855;
+  background: #0a6e34;
 }
 
 .cta-rail .cta-enquire {
@@ -2992,7 +3019,7 @@ main#top {
 
 .cta-bar .cta-whatsapp,
 .sticky-bar .cta-whatsapp {
-  background: #1fa855;
+  background: #0a6e34;
 }
 
 .cta-bar .cta-enquire,

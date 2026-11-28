@@ -5,6 +5,7 @@
 <?php
 $pageTitle = 'Brochure Requested | Pranathi Kiara';
 $pageDescription = 'Thank you for requesting the Pranathi Kiara brochure. Our team will contact you shortly.';
+$loadGtmImmediate = true;
 include __DIR__ . '/includes/toplinks.php';
 ?>
 <meta name="robots" content="noindex, follow">

@@ -26,7 +26,7 @@
 <source media="(max-width: 575.98px)" srcset="assets/images/banners/banner1-m.jpg">
 <source media="(max-width: 991.98px)" srcset="assets/images/banners/banner1-t.jpg">
 <source media="(max-width: 1399.98px)" srcset="assets/images/banners/banner1-d.jpg">
-<img src="assets/images/banners/banner1-l.jpg" alt="Pranathi Kiara — premium gated community at Tellapur" width="1920" height="900" fetchpriority="high" decoding="async" id="heroImage">
+<img src="assets/images/banners/banner1-m.webp" alt="Pranathi Kiara — premium gated community at Tellapur" width="480" height="800" fetchpriority="high" decoding="async" id="heroImage">
 </picture>
 </div>
 <div class="hero__slide" data-hero-slide="1" role="group" aria-roledescription="slide" aria-label="Slide 2 of 3" aria-hidden="true">

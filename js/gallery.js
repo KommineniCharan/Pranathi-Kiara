@@ -93,9 +93,17 @@ function initGallerySlider() {
     return viewport.getBoundingClientRect().width;
   }
 
+  function syncSlideFocus(slide, enabled) {
+    slide.querySelectorAll('a, button').forEach((el) => {
+      if (enabled) el.removeAttribute('tabindex');
+      else el.setAttribute('tabindex', '-1');
+    });
+  }
+
   function setActive(target) {
     slides[index].classList.remove('is-active');
     slides[index].setAttribute('aria-hidden', 'true');
+    syncSlideFocus(slides[index], false);
     dots[index]?.classList.remove('is-active');
     dots[index]?.setAttribute('aria-selected', 'false');
 
@@ -103,6 +111,7 @@ function initGallerySlider() {
 
     slides[index].classList.add('is-active');
     slides[index].removeAttribute('aria-hidden');
+    syncSlideFocus(slides[index], true);
     dots[index]?.classList.add('is-active');
     dots[index]?.setAttribute('aria-selected', 'true');
 
@@ -110,6 +119,13 @@ function initGallerySlider() {
       img.loading = 'eager';
     });
   }
+
+  // Initial a11y: only the active slide's links are tabbable
+  slides.forEach((slide, i) => {
+    const on = i === index;
+    if (!on) slide.setAttribute('aria-hidden', 'true');
+    syncSlideFocus(slide, on);
+  });
 
   function offsetFor(target) {
     return -(target * slideWidth());

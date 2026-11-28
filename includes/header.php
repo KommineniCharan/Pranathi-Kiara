@@ -5,6 +5,19 @@
     <div class="preloader__line" id="preloaderLine"></div>
   </div>
 </div>
+<script>
+/* Phase 3: never block mobile LCP with the theatrical preloader */
+(function () {
+  var p = document.getElementById('preloader');
+  if (!p) return;
+  var skip = false;
+  try { skip = sessionStorage.getItem('kiara-preloader') === '1'; } catch (e) {}
+  if (skip || window.matchMedia('(max-width: 991.98px)').matches) {
+    p.classList.add('is-done');
+    try { sessionStorage.setItem('kiara-preloader', '1'); } catch (e) {}
+  }
+})();
+</script>
 
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 

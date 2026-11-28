@@ -125,5 +125,9 @@ export function initHeroSlider() {
     { passive: true }
   );
 
-  start();
+  // Keep slide 1 stable through the LCP window — autoplay was advancing at 5.5s
+  // and inflating mobile LCP render-delay in lab tests.
+  if (!reduced) {
+    setTimeout(start, 10000);
+  }
 }

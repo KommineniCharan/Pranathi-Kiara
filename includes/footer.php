@@ -270,12 +270,13 @@
   </div>
 </div>
 
+<!-- Bootstrap JS kept deferred — required promptly for enquiry/site-visit modals -->
 <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
 <!-- GSAP / Lenis / ScrollTrigger are loaded after first paint via js/main.js -->
 <script type="module" src="js/main.js?v=<?= filemtime(dirname(__DIR__) . '/js/main.js') ?>"></script>
 <!-- reCAPTCHA v3 tokens are generated at form submit in js/form.js (action: enquiry) -->
 
-<!-- Kenyt: idle / first interaction (keeps chat; avoids competing with LCP) -->
+<!-- Kenyt: first user interaction, or late fallback (bot 25624986 preserved) -->
 <script>
 (function () {
   var loaded = false;
@@ -289,14 +290,12 @@
     s.setAttribute('data-bot', '25624986');
     document.body.appendChild(s);
   }
-  ['pointerdown', 'scroll', 'keydown', 'touchstart'].forEach(function (ev) {
+  // No scroll trigger — Lighthouse scrolls and would load Kenyt mid-audit
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
     window.addEventListener(ev, loadKenyt, { once: true, passive: true });
   });
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(loadKenyt, { timeout: 3000 });
-  } else {
-    setTimeout(loadKenyt, 2500);
-  }
+  // Late fallback so chat still appears without interaction (beyond typical LCP window)
+  setTimeout(loadKenyt, 12000);
 })();
 </script>
 

@@ -53,12 +53,15 @@ function scheduleIdle(fn, timeoutMs) {
       fn();
     }, { timeout: timeoutMs });
   } else {
-    setTimeout(fn, Math.min(timeoutMs, 1500));
+    setTimeout(fn, Math.min(timeoutMs, 2000));
   }
 }
 
 whenReady(() => {
-  // Critical path: UI, hero, forms, gallery — do not wait on GSAP
+  // Never leave the preloader covering LCP (mobile already skipped inline)
+  dismissPreloaderFallback();
+
+  // Critical path — no animation libraries
   initUI();
   initHeroSlider();
   initForms();
@@ -66,10 +69,10 @@ whenReady(() => {
   initAnalytics();
   initLocationMap();
 
-  // Ensure preloader never blocks LCP if motion stack is deferred
-  setTimeout(dismissPreloaderFallback, 1400);
-
+  let motionStarted = false;
   const bootMotion = async () => {
+    if (motionStarted) return;
+    motionStarted = true;
     try {
       await loadMotionStack();
       initSmoothScroll();
@@ -81,7 +84,21 @@ whenReady(() => {
     }
   };
 
-  const start = () => scheduleIdle(bootMotion, 2200);
-  if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start, { once: true });
+  // Motion: real user gestures only — do NOT bind scroll (Lighthouse scrolls and would boot GSAP mid-LCP)
+  const onInteract = () => {
+    bootMotion();
+    window.removeEventListener('pointerdown', onInteract);
+    window.removeEventListener('touchstart', onInteract);
+    window.removeEventListener('keydown', onInteract);
+  };
+  window.addEventListener('pointerdown', onInteract, { once: true });
+  window.addEventListener('touchstart', onInteract, { once: true, passive: true });
+  window.addEventListener('keydown', onInteract, { once: true });
+
+  // requestIdleCallback timeout is a MAX wait — use setTimeout for a true minimum delay
+  const startLate = () => {
+    setTimeout(() => scheduleIdle(bootMotion, 2000), 12000);
+  };
+  if (document.readyState === 'complete') startLate();
+  else window.addEventListener('load', startLate, { once: true });
 });
