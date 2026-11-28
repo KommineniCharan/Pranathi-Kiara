@@ -17,7 +17,7 @@
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col__title">Explore</h4>
+        <p class="footer-col__title">Explore</p>
         <ul class="footer-links">
           <li><a href="#story">About</a></li>
           <li><a href="#trust">Why Kiara</a></li>
@@ -32,7 +32,7 @@
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col__title">Contact</h4>
+        <p class="footer-col__title">Contact</p>
         <div class="footer-contact-group">
           <span class="footer-contact-group__label">Sales</span>
           <div class="footer-contact-group__values">
@@ -53,7 +53,7 @@
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col__title">Mail</h4>
+        <p class="footer-col__title">Mail</p>
         <ul class="footer-links footer-links--mail">
           <li><a href="mailto:sales@pranathiconstructions.com">sales@pranathiconstructions.com</a></li>
           <li><a href="mailto:info@pranathiconstructions.com">info@pranathiconstructions.com</a></li>
@@ -271,49 +271,32 @@
 </div>
 
 <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
-<script src="vendor/gsap/gsap.min.js" defer></script>
-<script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
-<script src="vendor/lenis/lenis.min.js" defer></script>
+<!-- GSAP / Lenis / ScrollTrigger are loaded after first paint via js/main.js -->
 <script type="module" src="js/main.js?v=<?= filemtime(dirname(__DIR__) . '/js/main.js') ?>"></script>
+<!-- reCAPTCHA v3 tokens are generated at form submit in js/form.js (action: enquiry) -->
 
-
+<!-- Kenyt: idle / first interaction (keeps chat; avoids competing with LCP) -->
 <script>
-  grecaptcha.ready(function() {
-      grecaptcha.execute('6LdJe9YpAAAAAEUlKpB8PvHTKa7IeZCn45I8WP0H', {action: 'homepage'}).then(function(token) {
- 
-          document.getElementById("token").value = token;
-      });
+(function () {
+  var loaded = false;
+  function loadKenyt() {
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.src = 'https://www.kenyt.ai/botapp/ChatbotUI/dist/js/bot-loader.js';
+    s.defer = true;
+    s.type = 'text/javascript';
+    s.setAttribute('data-bot', '25624986');
+    document.body.appendChild(s);
+  }
+  ['pointerdown', 'scroll', 'keydown', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, loadKenyt, { once: true, passive: true });
   });
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(loadKenyt, { timeout: 3000 });
+  } else {
+    setTimeout(loadKenyt, 2500);
+  }
+})();
 </script>
-
-
-<script>
-  grecaptcha.ready(function() {
-      grecaptcha.execute('6LdJe9YpAAAAAEUlKpB8PvHTKa7IeZCn45I8WP0H', {action: 'homepage'}).then(function(token) {
- 
-          document.getElementById("token2").value = token;
-      });
-  });
-</script>
-
-<script>
-  grecaptcha.ready(function() {
-      grecaptcha.execute('6LdJe9YpAAAAAEUlKpB8PvHTKa7IeZCn45I8WP0H', {action: 'homepage'}).then(function(token) {
- 
-          document.getElementById("token3").value = token;
-      });
-  });
-</script>
-
-<script>
-  grecaptcha.ready(function() {
-      grecaptcha.execute('6LdJe9YpAAAAAEUlKpB8PvHTKa7IeZCn45I8WP0H', {action: 'homepage'}).then(function(token) {
- 
-          document.getElementById("token4").value = token;
-      });
-  });
-</script>
-
-
-<script defer src="https://www.kenyt.ai/botapp/ChatbotUI/dist/js/bot-loader.js" type="text/javascript" data-bot="25624986"></script>
 

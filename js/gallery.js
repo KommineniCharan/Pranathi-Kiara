@@ -5,14 +5,31 @@ export function initGallery() {
   initProgressLightbox();
 }
 
+function loadPhotoSwipeCss() {
+  if (document.querySelector('link[data-photoswipe-css]')) {
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'vendor/photoswipe/photoswipe.css';
+    link.setAttribute('data-photoswipe-css', '1');
+    link.onload = () => resolve();
+    link.onerror = () => resolve();
+    document.head.appendChild(link);
+  });
+}
+
 function loadPhotoSwipe() {
-  return Promise.all([
-    import('../vendor/photoswipe/photoswipe-lightbox.esm.min.js'),
-    import('../vendor/photoswipe/photoswipe.esm.min.js'),
-  ]).then(([{ default: PhotoSwipeLightbox }, { default: PhotoSwipe }]) => ({
-    PhotoSwipeLightbox,
-    PhotoSwipe,
-  }));
+  return loadPhotoSwipeCss().then(() =>
+    Promise.all([
+      import('../vendor/photoswipe/photoswipe-lightbox.esm.min.js'),
+      import('../vendor/photoswipe/photoswipe.esm.min.js'),
+    ]).then(([{ default: PhotoSwipeLightbox }, { default: PhotoSwipe }]) => ({
+      PhotoSwipeLightbox,
+      PhotoSwipe,
+    })),
+  );
 }
 
 function bindPhotoSwipeGallery(root, childrenSelector = 'a') {

@@ -7,14 +7,22 @@
 
 </head>
 <body data-recaptcha-sitekey="6LdJe9YpAAAAAEUlKpB8PvHTKa7IeZCn45I8WP0H" data-ga4="G-Y6CH04XQFZ">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N3BMFQ9" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#top">Skip to content</a>
 <?php include __DIR__ . '/includes/header.php'; ?>
 
-<main id="top">
+<main id="top" tabindex="-1">
 <!-- HERO -->
 <section class="hero" id="hero" data-hero-slider>
 <div class="hero__media" id="heroMedia" aria-roledescription="carousel" aria-label="Kiara project gallery">
 <div class="hero__slide is-active" data-hero-slide="0" role="group" aria-roledescription="slide" aria-label="Slide 1 of 3">
 <picture>
+<source type="image/webp" media="(max-width: 575.98px)" srcset="assets/images/banners/banner1-m.webp">
+<source type="image/webp" media="(max-width: 991.98px)" srcset="assets/images/banners/banner1-t.webp">
+<source type="image/webp" media="(max-width: 1399.98px)" srcset="assets/images/banners/banner1-d.webp">
+<source type="image/webp" srcset="assets/images/banners/banner1-l.webp">
 <source media="(max-width: 575.98px)" srcset="assets/images/banners/banner1-m.jpg">
 <source media="(max-width: 991.98px)" srcset="assets/images/banners/banner1-t.jpg">
 <source media="(max-width: 1399.98px)" srcset="assets/images/banners/banner1-d.jpg">
@@ -23,6 +31,10 @@
 </div>
 <div class="hero__slide" data-hero-slide="1" role="group" aria-roledescription="slide" aria-label="Slide 2 of 3" aria-hidden="true">
 <picture>
+<source type="image/webp" media="(max-width: 575.98px)" srcset="assets/images/banners/banner2-m.webp">
+<source type="image/webp" media="(max-width: 991.98px)" srcset="assets/images/banners/banner2-t.webp">
+<source type="image/webp" media="(max-width: 1399.98px)" srcset="assets/images/banners/banner2-d.webp">
+<source type="image/webp" srcset="assets/images/banners/banner2-l.webp">
 <source media="(max-width: 575.98px)" srcset="assets/images/banners/banner2-m.jpg">
 <source media="(max-width: 991.98px)" srcset="assets/images/banners/banner2-t.jpg">
 <source media="(max-width: 1399.98px)" srcset="assets/images/banners/banner2-d.jpg">
@@ -31,6 +43,10 @@
 </div>
 <div class="hero__slide" data-hero-slide="2" role="group" aria-roledescription="slide" aria-label="Slide 3 of 3" aria-hidden="true">
 <picture>
+<source type="image/webp" media="(max-width: 575.98px)" srcset="assets/images/banners/banner3-m.webp">
+<source type="image/webp" media="(max-width: 991.98px)" srcset="assets/images/banners/banner3-t.webp">
+<source type="image/webp" media="(max-width: 1399.98px)" srcset="assets/images/banners/banner3-d.webp">
+<source type="image/webp" srcset="assets/images/banners/banner3-l.webp">
 <source media="(max-width: 575.98px)" srcset="assets/images/banners/banner3-m.jpg">
 <source media="(max-width: 991.98px)" srcset="assets/images/banners/banner3-t.jpg">
 <source media="(max-width: 1399.98px)" srcset="assets/images/banners/banner3-d.jpg">
@@ -230,7 +246,10 @@
 
 </div>
 <div class="story__media clip-reveal">
+<picture>
+<source type="image/webp" srcset="assets/images/about/about.webp">
 <img src="assets/images/about/about.jpg" alt="Kiara lifestyle" width="900" height="1125" loading="lazy" decoding="async">
+</picture>
 </div>
 </div>
 </div>
@@ -249,20 +268,20 @@
 <div class="why-layout" data-why-kiara>
 <div class="why-visual will-animate">
 <div class="why-visual__media">
-<img class="why-visual__img is-active" src="assets/images/whychoose/rera.jpg" alt="RERA Registered" data-why-image="0" width="900" height="1100" loading="eager" decoding="async">
-<img class="why-visual__img" src="assets/images/whychoose/tellapur.webp" alt="Tellapur Connectivity" data-why-image="1" width="900" height="1100" loading="lazy" decoding="async">
-<img class="why-visual__img" src="assets/images/whychoose/openspace.jpg" alt="70% Open Space" data-why-image="2" width="900" height="1100" loading="lazy" decoding="async">
-<img class="why-visual__img" src="assets/images/whychoose/vaastu.jpg" alt="100% Vastu Compliant" data-why-image="3" width="900" height="1100" loading="lazy" decoding="async">
-<img class="why-visual__img" src="assets/images/whychoose/spacious.jpg" alt="Spacious 3 BHKs" data-why-image="4" width="900" height="1100" loading="lazy" decoding="async">
-<img class="why-visual__img" src="assets/images/whychoose/clubhouse.jpg" alt="Six-Floor Clubhouse" data-why-image="5" width="900" height="1100" loading="lazy" decoding="async">
+<img class="why-visual__img is-active" src="assets/images/whychoose/rera.webp" alt="RERA Registered" data-why-image="0" width="900" height="1100" loading="lazy" decoding="async" aria-hidden="false">
+<img class="why-visual__img" src="assets/images/whychoose/tellapur.webp" alt="Tellapur Connectivity" data-why-image="1" width="900" height="1100" loading="lazy" decoding="async" aria-hidden="true">
+<img class="why-visual__img" src="assets/images/whychoose/openspace.webp" alt="70% Open Space" data-why-image="2" width="900" height="1100" loading="lazy" decoding="async" aria-hidden="true">
+<img class="why-visual__img" src="assets/images/whychoose/vaastu.webp" alt="100% Vastu Compliant" data-why-image="3" width="900" height="1100" loading="lazy" decoding="async" aria-hidden="true">
+<img class="why-visual__img" src="assets/images/whychoose/spacious.webp" alt="Spacious 3 BHKs" data-why-image="4" width="900" height="1100" loading="lazy" decoding="async" aria-hidden="true">
+<img class="why-visual__img" src="assets/images/whychoose/clubhouse.webp" alt="Six-Floor Clubhouse" data-why-image="5" width="900" height="1100" loading="lazy" decoding="async" aria-hidden="true">
 <div class="why-visual__overlay">
 <p class="why-visual__kicker" data-why-kicker>RERA Registered</p>
 <p class="why-visual__place">Tellapur, Hyderabad</p>
 </div>
 </div>
 </div>
-<div class="why-list will-animate" role="list">
-<button type="button" class="why-item is-active" role="listitem" data-why-item="0" aria-pressed="true">
+<div class="why-list will-animate" >
+<button type="button" class="why-item is-active" data-why-item="0" aria-pressed="true">
 <span class="why-item__no" aria-hidden="true">01</span>
 <span class="why-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.5-2.8 7.6-7 9-4.2-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
 <span class="why-item__copy">
@@ -270,7 +289,7 @@
 <span>TS RERA P01100005770 — transparent credentials with expected possession in December 2026.</span>
 </span>
 </button>
-<button type="button" class="why-item" role="listitem" data-why-item="1" aria-pressed="false">
+<button type="button" class="why-item" data-why-item="1" aria-pressed="false">
 <span class="why-item__no" aria-hidden="true">02</span>
 <span class="why-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
 <span class="why-item__copy">
@@ -278,7 +297,7 @@
 <span>ORR in 10 mins · Financial District 15–18 · Gachibowli 20 · Madhapur 25 · Kondapur 22.</span>
 </span>
 </button>
-<button type="button" class="why-item" role="listitem" data-why-item="2" aria-pressed="false">
+<button type="button" class="why-item" data-why-item="2" aria-pressed="false">
 <span class="why-item__no" aria-hidden="true">03</span>
 <span class="why-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19c2-4 6-8 12-10"/></svg></span>
 <span class="why-item__copy">
@@ -286,7 +305,7 @@
 <span>No flats on the ground floor, zero vehicle movement at grade, and a 25,000 sq. ft. central courtyard.</span>
 </span>
 </button>
-<button type="button" class="why-item" role="listitem" data-why-item="3" aria-pressed="false">
+<button type="button" class="why-item" data-why-item="3" aria-pressed="false">
 <span class="why-item__no" aria-hidden="true">04</span>
 <span class="why-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10l9-6 9 6"/><path d="M5 10v8h14v-8"/><path d="M9 18v-5h6v5"/></svg></span>
 <span class="why-item__copy">
@@ -294,7 +313,7 @@
 <span>Layouts planned for harmony and well-being across every 3 BHK home.</span>
 </span>
 </button>
-<button type="button" class="why-item" role="listitem" data-why-item="4" aria-pressed="false">
+<button type="button" class="why-item" data-why-item="4" aria-pressed="false">
 <span class="why-item__no" aria-hidden="true">05</span>
 <span class="why-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
 <span class="why-item__copy">
@@ -302,7 +321,7 @@
 <span>1915 to 2035 sft residences across three G+15 towers with 360 homes.</span>
 </span>
 </button>
-<button type="button" class="why-item" role="listitem" data-why-item="5" aria-pressed="false">
+<button type="button" class="why-item" data-why-item="5" aria-pressed="false">
 <span class="why-item__no" aria-hidden="true">06</span>
 <span class="why-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.2 6.6H21l-5.4 4 2.1 6.4L12 16.8 6.3 20l2.1-6.4L3 9.6h6.8z"/></svg></span>
 <span class="why-item__copy">
@@ -388,16 +407,16 @@
 <!-- AMENITIES -->
 <section class="lifestyle-vista lifestyle-vista--amenities" id="amenities" data-amenities-vista aria-label="World-class amenities">
 <div class="lifestyle-vista__media" aria-hidden="true">
-<img class="lifestyle-vista__img is-active" src="assets/images/amenities/swimmingpool.jpg" alt="" data-amenity-image="0" width="1920" height="1080" loading="eager" decoding="async">
-<img class="lifestyle-vista__img" src="assets/images/amenities/clubhouse.jpg" alt="" data-amenity-image="1" width="1920" height="1080" loading="lazy" decoding="async">
-<img class="lifestyle-vista__img" src="assets/images/amenities/gym.jpg" alt="" data-amenity-image="2" width="1920" height="1080" loading="lazy" decoding="async">
-<img class="lifestyle-vista__img" src="assets/images/amenities/multipurpose.jpg" alt="" data-amenity-image="3" width="1920" height="1080" loading="lazy" decoding="async">
-<img class="lifestyle-vista__img" src="assets/images/amenities/partylawn.jpg" alt="" data-amenity-image="4" width="1920" height="1080" loading="lazy" decoding="async">
-<img class="lifestyle-vista__img" src="assets/images/amenities/amphitheater.jpg" alt="" data-amenity-image="5" width="1920" height="1080" loading="lazy" decoding="async">
-<img class="lifestyle-vista__img" src="assets/images/amenities/squash.jpg" alt="" data-amenity-image="6" width="1920" height="1080" loading="lazy" decoding="async">
-<img class="lifestyle-vista__img" src="assets/images/amenities/lobby.jpg" alt="" data-amenity-image="7" width="1920" height="1080" loading="lazy" decoding="async">
-<img class="lifestyle-vista__img" src="assets/images/amenities/supermarket.jpg" alt="" data-amenity-image="8" width="1920" height="1080" loading="lazy" decoding="async">
-<img class="lifestyle-vista__img" src="assets/images/amenities/ev-charging.jpg" alt="" data-amenity-image="9" width="1920" height="1080" loading="lazy" decoding="async">
+<img class="lifestyle-vista__img is-active" src="assets/images/amenities/swimmingpool.webp" alt="" data-amenity-image="0" width="1920" height="1080" loading="lazy" decoding="async">
+<img class="lifestyle-vista__img" src="assets/images/amenities/clubhouse.webp" alt="" data-amenity-image="1" width="1920" height="1080" loading="lazy" decoding="async">
+<img class="lifestyle-vista__img" src="assets/images/amenities/gym.webp" alt="" data-amenity-image="2" width="1920" height="1080" loading="lazy" decoding="async">
+<img class="lifestyle-vista__img" src="assets/images/amenities/multipurpose.webp" alt="" data-amenity-image="3" width="1920" height="1080" loading="lazy" decoding="async">
+<img class="lifestyle-vista__img" src="assets/images/amenities/partylawn.webp" alt="" data-amenity-image="4" width="1920" height="1080" loading="lazy" decoding="async">
+<img class="lifestyle-vista__img" src="assets/images/amenities/amphitheater.webp" alt="" data-amenity-image="5" width="1920" height="1080" loading="lazy" decoding="async">
+<img class="lifestyle-vista__img" src="assets/images/amenities/squash.webp" alt="" data-amenity-image="6" width="1920" height="1080" loading="lazy" decoding="async">
+<img class="lifestyle-vista__img" src="assets/images/amenities/lobby.webp" alt="" data-amenity-image="7" width="1920" height="1080" loading="lazy" decoding="async">
+<img class="lifestyle-vista__img" src="assets/images/amenities/supermarket.webp" alt="" data-amenity-image="8" width="1920" height="1080" loading="lazy" decoding="async">
+<img class="lifestyle-vista__img" src="assets/images/amenities/ev-charging.webp" alt="" data-amenity-image="9" width="1920" height="1080" loading="lazy" decoding="async">
 </div>
 <div class="lifestyle-vista__veil" aria-hidden="true"></div>
 <div class="lifestyle-vista__layout">
@@ -407,44 +426,44 @@
 <p class="lifestyle-vista__lede">Homes are positioned to minimise shared walls and optimise natural light, with walkable access to the clubhouse and amenity zones.</p>
 </div>
 <div class="lifestyle-vista__amenities-block">
-<div class="amenities-hover-grid" role="list">
-<button type="button" class="amenity-tile is-active" role="listitem" data-amenity-item="0" data-amenity-title="Swimming Pool" aria-pressed="true">
+<div class="amenities-hover-grid" >
+<button type="button" class="amenity-tile is-active" data-amenity-item="0" data-amenity-title="Swimming Pool" aria-pressed="true">
 <span class="amenity-tile__icon" aria-hidden="true"><svg class="amenity-tile__svg" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40c4 4 8 4 12 0s8-4 12 0 8 4 12 0 8-4 12 0"/><path d="M8 48c4 4 8 4 12 0s8-4 12 0 8 4 12 0 8-4 12 0"/><circle cx="22" cy="24" r="6"/><path d="M28 24h10c4 0 6 3 6 6"/></svg></span>
 <span class="amenity-tile__title">Swimming Pool</span>
 </button>
-<button type="button" class="amenity-tile" role="listitem" data-amenity-item="1" data-amenity-title="Clubhouse" aria-pressed="false">
+<button type="button" class="amenity-tile" data-amenity-item="1" data-amenity-title="Clubhouse" aria-pressed="false">
 <span class="amenity-tile__icon" aria-hidden="true"><svg class="amenity-tile__svg" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52V28l20-14 20 14v24"/><path d="M24 52V36h16v16"/><path d="M28 24h8"/></svg></span>
 <span class="amenity-tile__title">Clubhouse</span>
 </button>
-<button type="button" class="amenity-tile" role="listitem" data-amenity-item="2" data-amenity-title="Gym" aria-pressed="false">
+<button type="button" class="amenity-tile" data-amenity-item="2" data-amenity-title="Gym" aria-pressed="false">
 <span class="amenity-tile__icon" aria-hidden="true"><svg class="amenity-tile__svg" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52V28l20-14 20 14v24"/><path d="M24 52V36h16v16"/><path d="M28 24h8"/></svg></span>
 <span class="amenity-tile__title">Gym</span>
 </button>
-<button type="button" class="amenity-tile" role="listitem" data-amenity-item="3" data-amenity-title="Multipurpose Hall" aria-pressed="false">
+<button type="button" class="amenity-tile" data-amenity-item="3" data-amenity-title="Multipurpose Hall" aria-pressed="false">
 <span class="amenity-tile__icon" aria-hidden="true"><svg class="amenity-tile__svg" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="44" height="36" rx="2"/><path d="M32 14v36M10 32h44"/></svg></span>
 <span class="amenity-tile__title">Multipurpose Hall</span>
 </button>
-<button type="button" class="amenity-tile" role="listitem" data-amenity-item="4" data-amenity-title="Party Lawn" aria-pressed="false">
+<button type="button" class="amenity-tile" data-amenity-item="4" data-amenity-title="Party Lawn" aria-pressed="false">
 <span class="amenity-tile__icon" aria-hidden="true"><svg class="amenity-tile__svg" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 12c-8 0-14 8-12 16 2 6 8 10 12 10s10-4 12-10c2-8-4-16-12-16z"/><path d="M32 38v14"/><path d="M22 52h20"/><path d="M14 44h10v8H14z"/></svg></span>
 <span class="amenity-tile__title">Party Lawn</span>
 </button>
-<button type="button" class="amenity-tile" role="listitem" data-amenity-item="5" data-amenity-title="Amphitheater" aria-pressed="false">
+<button type="button" class="amenity-tile" data-amenity-item="5" data-amenity-title="Amphitheater" aria-pressed="false">
 <span class="amenity-tile__icon" aria-hidden="true"><svg class="amenity-tile__svg" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40v8h40v-8"/><path d="M16 40V28c0-4 4-8 8-8h16c4 0 8 4 8 8v12"/><path d="M12 40h40"/></svg></span>
 <span class="amenity-tile__title">Amphitheater</span>
 </button>
-<button type="button" class="amenity-tile" role="listitem" data-amenity-item="6" data-amenity-title="Squash Court" aria-pressed="false">
+<button type="button" class="amenity-tile" data-amenity-item="6" data-amenity-title="Squash Court" aria-pressed="false">
 <span class="amenity-tile__icon" aria-hidden="true"><svg class="amenity-tile__svg" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="18" width="40" height="28" rx="4"/><circle cx="24" cy="32" r="4"/><circle cx="40" cy="32" r="4"/><path d="M28 32h8"/></svg></span>
 <span class="amenity-tile__title">Squash Court</span>
 </button>
-<button type="button" class="amenity-tile" role="listitem" data-amenity-item="7" data-amenity-title="Lobby" aria-pressed="false">
+<button type="button" class="amenity-tile" data-amenity-item="7" data-amenity-title="Lobby" aria-pressed="false">
 <span class="amenity-tile__icon" aria-hidden="true"><svg class="amenity-tile__svg" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40v8h40v-8"/><path d="M16 40V28c0-4 4-8 8-8h16c4 0 8 4 8 8v12"/><path d="M12 40h40"/></svg></span>
 <span class="amenity-tile__title">Lobby</span>
 </button>
-<button type="button" class="amenity-tile" role="listitem" data-amenity-item="8" data-amenity-title="Supermarket" aria-pressed="false">
+<button type="button" class="amenity-tile" data-amenity-item="8" data-amenity-title="Supermarket" aria-pressed="false">
 <span class="amenity-tile__icon" aria-hidden="true"><svg class="amenity-tile__svg" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 24l4-10h32l4 10"/><path d="M14 24v26h36V24"/><path d="M26 50V34h12v16"/><path d="M18 24v6m28-6v6"/></svg></span>
 <span class="amenity-tile__title">Supermarket</span>
 </button>
-<button type="button" class="amenity-tile" role="listitem" data-amenity-item="9" data-amenity-title="EV Charging" aria-pressed="false">
+<button type="button" class="amenity-tile" data-amenity-item="9" data-amenity-title="EV Charging" aria-pressed="false">
 <span class="amenity-tile__icon" aria-hidden="true"><svg class="amenity-tile__svg" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="20" width="36" height="24" rx="4"/><path d="M22 44v6m20-6v6"/><path d="M30 28l-4 8h8l-4 8"/></svg></span>
 <span class="amenity-tile__title">EV Charging</span>
 </button>
@@ -516,7 +535,7 @@
 </div>
 <div class="location-split__map">
 <div class="map-facade is-map-ready" id="mapFacade" data-project-name="Pranathi Kiara" data-project-lat="17.461165" data-project-lng="78.262409">
-<div id="kiaraMap" class="kiara-map" aria-label="Interactive location map of Pranathi Kiara"></div>
+<div id="kiaraMap" class="kiara-map" role="region" aria-label="Interactive location map of Pranathi Kiara"></div>
 </div>
 </div>
 </div>
@@ -525,7 +544,7 @@
 
 <!-- LOCATION LIFESTYLE VIEWPORT -->
 <section class="lifestyle-vista" id="location-vista" aria-label="Tellapur location lifestyle">
-<img class="lifestyle-vista__img is-active" src="assets/images/amenities/partylawn.jpg" alt="Landscaped living at Pranathi Kiara, Tellapur" width="1920" height="1080" loading="lazy" decoding="async">
+<img class="lifestyle-vista__img is-active" src="assets/images/amenities/partylawn.webp" alt="Landscaped living at Pranathi Kiara, Tellapur" width="1920" height="1080" loading="lazy" decoding="async">
 <div class="lifestyle-vista__veil" aria-hidden="true"></div>
 <div class="lifestyle-vista__copy will-animate">
 <p class="lifestyle-vista__kicker">The location</p>
@@ -886,88 +905,88 @@
 <div class="gallery-slider__viewport">
 <div class="gallery-slider__track" id="galleryGrid" data-gallery-track>
 <div class="gallery-slide is-active" data-gallery-slide="0" role="group" aria-roledescription="slide" aria-label="Gallery slide 1 of 11">
-<a href="assets/images/gallery/1.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 1">
-<img src="assets/images/gallery/1.jpg" alt="Kiara gallery 1" width="800" height="533" loading="eager" decoding="async">
+<a href="assets/images/gallery/1.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 1">
+<img src="assets/images/gallery/thumbs/1.webp" alt="Kiara gallery 1" width="800" height="1000" loading="lazy" decoding="async">
 </a>
-<a href="assets/images/gallery/2.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 2">
-<img src="assets/images/gallery/2.jpg" alt="Kiara gallery 2" width="800" height="533" loading="eager" decoding="async">
+<a href="assets/images/gallery/2.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 2">
+<img src="assets/images/gallery/thumbs/2.webp" alt="Kiara gallery 2" width="800" height="1000" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="gallery-slide" data-gallery-slide="1" role="group" aria-roledescription="slide" aria-label="Gallery slide 2 of 11" aria-hidden="true">
-<a href="assets/images/gallery/3.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 3">
-<img src="assets/images/gallery/3.jpg" alt="Kiara gallery 3" width="800" height="533" loading="eager" decoding="async">
+<a href="assets/images/gallery/3.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 3">
+<img src="assets/images/gallery/thumbs/3.webp" alt="Kiara gallery 3" width="800" height="1000" loading="lazy" decoding="async">
 </a>
-<a href="assets/images/gallery/4.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 4">
-<img src="assets/images/gallery/4.jpg" alt="Kiara gallery 4" width="800" height="533" loading="eager" decoding="async">
+<a href="assets/images/gallery/4.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 4">
+<img src="assets/images/gallery/thumbs/4.webp" alt="Kiara gallery 4" width="800" height="1000" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="gallery-slide" data-gallery-slide="2" role="group" aria-roledescription="slide" aria-label="Gallery slide 3 of 11" aria-hidden="true">
-<a href="assets/images/gallery/5.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 5">
-<img src="assets/images/gallery/5.jpg" alt="Kiara gallery 5" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/5.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 5">
+<img src="assets/images/gallery/thumbs/5.webp" alt="Kiara gallery 5" width="800" height="1000" loading="lazy" decoding="async">
 </a>
-<a href="assets/images/gallery/6.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 6">
-<img src="assets/images/gallery/6.jpg" alt="Kiara gallery 6" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/6.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 6">
+<img src="assets/images/gallery/thumbs/6.webp" alt="Kiara gallery 6" width="800" height="1000" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="gallery-slide" data-gallery-slide="3" role="group" aria-roledescription="slide" aria-label="Gallery slide 4 of 11" aria-hidden="true">
-<a href="assets/images/gallery/7.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 7">
-<img src="assets/images/gallery/7.jpg" alt="Kiara gallery 7" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/7.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 7">
+<img src="assets/images/gallery/thumbs/7.webp" alt="Kiara gallery 7" width="800" height="1000" loading="lazy" decoding="async">
 </a>
-<a href="assets/images/gallery/8.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 8">
-<img src="assets/images/gallery/8.jpg" alt="Kiara gallery 8" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/8.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 8">
+<img src="assets/images/gallery/thumbs/8.webp" alt="Kiara gallery 8" width="800" height="1000" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="gallery-slide" data-gallery-slide="4" role="group" aria-roledescription="slide" aria-label="Gallery slide 5 of 11" aria-hidden="true">
-<a href="assets/images/gallery/9.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 9">
-<img src="assets/images/gallery/9.jpg" alt="Kiara gallery 9" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/9.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 9">
+<img src="assets/images/gallery/thumbs/9.webp" alt="Kiara gallery 9" width="800" height="1000" loading="lazy" decoding="async">
 </a>
-<a href="assets/images/gallery/10.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 10">
-<img src="assets/images/gallery/10.jpg" alt="Kiara gallery 10" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/10.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 10">
+<img src="assets/images/gallery/thumbs/10.webp" alt="Kiara gallery 10" width="800" height="1000" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="gallery-slide" data-gallery-slide="5" role="group" aria-roledescription="slide" aria-label="Gallery slide 6 of 11" aria-hidden="true">
-<a href="assets/images/gallery/11.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 11">
-<img src="assets/images/gallery/11.jpg" alt="Kiara gallery 11" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/11.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 11">
+<img src="assets/images/gallery/thumbs/11.webp" alt="Kiara gallery 11" width="800" height="1000" loading="lazy" decoding="async">
 </a>
-<a href="assets/images/gallery/12.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 12">
-<img src="assets/images/gallery/12.jpg" alt="Kiara gallery 12" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/12.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 12">
+<img src="assets/images/gallery/thumbs/12.webp" alt="Kiara gallery 12" width="800" height="1000" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="gallery-slide" data-gallery-slide="6" role="group" aria-roledescription="slide" aria-label="Gallery slide 7 of 11" aria-hidden="true">
-<a href="assets/images/gallery/13.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 13">
-<img src="assets/images/gallery/13.jpg" alt="Kiara gallery 13" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/13.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 13">
+<img src="assets/images/gallery/thumbs/13.webp" alt="Kiara gallery 13" width="800" height="1000" loading="lazy" decoding="async">
 </a>
-<a href="assets/images/gallery/14.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 14">
-<img src="assets/images/gallery/14.jpg" alt="Kiara gallery 14" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/14.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 14">
+<img src="assets/images/gallery/thumbs/14.webp" alt="Kiara gallery 14" width="800" height="1000" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="gallery-slide" data-gallery-slide="7" role="group" aria-roledescription="slide" aria-label="Gallery slide 8 of 11" aria-hidden="true">
-<a href="assets/images/gallery/15.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 15">
-<img src="assets/images/gallery/15.jpg" alt="Kiara gallery 15" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/15.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 15">
+<img src="assets/images/gallery/thumbs/15.webp" alt="Kiara gallery 15" width="800" height="1000" loading="lazy" decoding="async">
 </a>
-<a href="assets/images/gallery/16.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 16">
-<img src="assets/images/gallery/16.jpg" alt="Kiara gallery 16" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/16.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 16">
+<img src="assets/images/gallery/thumbs/16.webp" alt="Kiara gallery 16" width="800" height="1000" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="gallery-slide" data-gallery-slide="8" role="group" aria-roledescription="slide" aria-label="Gallery slide 9 of 11" aria-hidden="true">
-<a href="assets/images/gallery/17.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 17">
-<img src="assets/images/gallery/17.jpg" alt="Kiara gallery 17" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/17.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 17">
+<img src="assets/images/gallery/thumbs/17.webp" alt="Kiara gallery 17" width="800" height="1000" loading="lazy" decoding="async">
 </a>
-<a href="assets/images/gallery/18.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 18">
-<img src="assets/images/gallery/18.jpg" alt="Kiara gallery 18" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/18.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 18">
+<img src="assets/images/gallery/thumbs/18.webp" alt="Kiara gallery 18" width="800" height="1000" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="gallery-slide" data-gallery-slide="9" role="group" aria-roledescription="slide" aria-label="Gallery slide 10 of 11" aria-hidden="true">
-<a href="assets/images/gallery/19.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 19">
-<img src="assets/images/gallery/19.jpg" alt="Kiara gallery 19" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/19.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 19">
+<img src="assets/images/gallery/thumbs/19.webp" alt="Kiara gallery 19" width="800" height="1000" loading="lazy" decoding="async">
 </a>
-<a href="assets/images/gallery/20.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 20">
-<img src="assets/images/gallery/20.jpg" alt="Kiara gallery 20" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/20.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 20">
+<img src="assets/images/gallery/thumbs/20.webp" alt="Kiara gallery 20" width="800" height="1000" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="gallery-slide" data-gallery-slide="10" role="group" aria-roledescription="slide" aria-label="Gallery slide 11 of 11" aria-hidden="true">
-<a href="assets/images/gallery/21.jpg" data-pswp-width="1600" data-pswp-height="1066" data-cropped="true" aria-label="Open gallery image 21">
-<img src="assets/images/gallery/21.jpg" alt="Kiara gallery 21" width="800" height="533" loading="lazy" decoding="async">
+<a href="assets/images/gallery/21.webp" data-pswp-width="1080" data-pswp-height="1350" data-cropped="true" aria-label="Open gallery image 21">
+<img src="assets/images/gallery/thumbs/21.webp" alt="Kiara gallery 21" width="800" height="1000" loading="lazy" decoding="async">
 </a>
 </div>
 </div>

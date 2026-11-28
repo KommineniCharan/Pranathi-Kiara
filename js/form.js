@@ -128,12 +128,21 @@ async function getToken(siteKey) {
 }
 
 function trackLead(intent) {
-  const id = document.body.dataset.ga4;
-  if (!id || typeof window.gtag !== 'function') return;
-  window.gtag('event', 'generate_lead', {
+  window.dataLayer = window.dataLayer || [];
+  const payload = {
+    event: 'generate_lead',
     event_category: 'engagement',
     event_label: intent,
-  });
+  };
+  // Prefer gtag when GTM has installed it; otherwise dataLayer for GTM triggers
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'generate_lead', {
+      event_category: 'engagement',
+      event_label: intent,
+    });
+    return;
+  }
+  window.dataLayer.push(payload);
 }
 
 function validate(form) {
@@ -162,8 +171,12 @@ function validate(form) {
   return '';
 }
 
+let submitInFlight = false;
+
 async function onSubmit(event) {
   event.preventDefault();
+  if (submitInFlight) return;
+
   const form = event.currentTarget;
   const status = form.querySelector('.form-status');
   const submit = form.querySelector('[type="submit"]');
@@ -176,14 +189,22 @@ async function onSubmit(event) {
   }
 
   fillTracking(form);
+  submitInFlight = true;
   submit.disabled = true;
   status.textContent = 'Sending…';
 
   const siteKey = document.body.dataset.recaptchaSitekey || '';
   const freshToken = await getToken(siteKey);
+  if (!freshToken) {
+    status.textContent = 'Security check failed. Please refresh and try again.';
+    status.classList.add('is-error');
+    submit.disabled = false;
+    submitInFlight = false;
+    return;
+  }
   if (form.recaptcha_token) form.recaptcha_token.value = freshToken;
   const tokenInput = form.querySelector('[name="token"]');
-  if (tokenInput && freshToken) tokenInput.value = freshToken;
+  if (tokenInput) tokenInput.value = freshToken;
 
   const intent = normalizeIntent(form.querySelector('[name="intent"]')?.value || 'enquire');
   const formData = new FormData(form);
@@ -193,6 +214,8 @@ async function onSubmit(event) {
   formData.set('flattype', formData.get('interested') || '');
   formData.set('budget', formData.get('configuration') || '');
   formData.set('intent', intent);
+  formData.set('token', freshToken);
+  formData.set('recaptcha_token', freshToken);
 
   try {
     const res = await fetch('mail.php', {
@@ -220,6 +243,7 @@ async function onSubmit(event) {
     status.classList.add('is-error');
   } finally {
     submit.disabled = false;
+    submitInFlight = false;
   }
 }
 

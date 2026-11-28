@@ -1,4 +1,4 @@
-@import url("./tokens.css");
+/* tokens.css is linked separately in toplinks.php (avoid @import waterfalls) */
 
 /* ========== Base ========== */
 *,
@@ -107,6 +107,27 @@ textarea {
     linear-gradient(160deg, #ece8df 0%, var(--ivory) 48%, #e7ece4 100%);
 }
 
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 10000;
+  padding: 0.65rem 1rem;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -114,9 +135,15 @@ textarea {
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--brass);
+  color: var(--brass-deep);
   font-weight: 600;
   margin-bottom: 1rem;
+}
+
+.section--ink .eyebrow,
+.hero .eyebrow,
+.thankyou .eyebrow {
+  color: var(--brass-hover);
 }
 
 /* Brand favicon mark before every section label */
@@ -754,16 +781,29 @@ main#top {
 }
 
 .hero__dot {
-  width: 9px;
-  height: 9px;
+  position: relative;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
   border-radius: 999px;
+  background: transparent;
+}
+
+.hero__dot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
   background: rgba(244, 239, 230, 0.35);
+  transform: translate(-50%, -50%);
   transition: width 0.35s var(--ease), background 0.35s var(--ease);
 }
 
-.hero__dot.is-active {
+.hero__dot.is-active::before {
   width: 28px;
   background: var(--brass);
 }
@@ -2272,18 +2312,31 @@ main#top {
 }
 
 .gallery-slider__dot {
-  width: 0.55rem;
-  height: 0.55rem;
+  position: relative;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
   border: 0;
   padding: 0;
-  background: rgba(34, 34, 34, 0.22);
+  background: transparent;
   cursor: pointer;
+}
+
+.gallery-slider__dot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(34, 34, 34, 0.22);
+  transform: translate(-50%, -50%);
   transition: width 0.3s ease, background 0.3s ease;
 }
 
-.gallery-slider__dot.is-active {
-  width: 1.45rem;
+.gallery-slider__dot.is-active::before {
+  width: 22px;
   background: var(--brass);
 }
 

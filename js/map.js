@@ -1,20 +1,43 @@
 let leafletLoader = null;
+let leafletCssLoaded = false;
+
+function loadLeafletCss() {
+  if (leafletCssLoaded || document.querySelector('link[data-leaflet-css]')) {
+    leafletCssLoaded = true;
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'vendor/leaflet/leaflet.css';
+    link.setAttribute('data-leaflet-css', '1');
+    link.onload = () => {
+      leafletCssLoaded = true;
+      resolve();
+    };
+    link.onerror = () => resolve();
+    document.head.appendChild(link);
+  });
+}
 
 function loadLeaflet() {
   if (window.L) return Promise.resolve(window.L);
   if (leafletLoader) return leafletLoader;
 
-  leafletLoader = new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = 'vendor/leaflet/leaflet.js';
-    script.async = true;
-    script.onload = () => {
-      if (window.L) resolve(window.L);
-      else reject(new Error('Leaflet failed to load'));
-    };
-    script.onerror = () => reject(new Error('Leaflet failed to load'));
-    document.head.appendChild(script);
-  });
+  leafletLoader = loadLeafletCss().then(
+    () =>
+      new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'vendor/leaflet/leaflet.js';
+        script.async = true;
+        script.onload = () => {
+          if (window.L) resolve(window.L);
+          else reject(new Error('Leaflet failed to load'));
+        };
+        script.onerror = () => reject(new Error('Leaflet failed to load'));
+        document.head.appendChild(script);
+      }),
+  );
 
   return leafletLoader;
 }
@@ -214,21 +237,22 @@ export function initLocationMap() {
     });
   });
 
-  // Show project location as soon as the page is ready
-  bootMap();
-
-  // Fix tile gaps if the section was off-screen during init (Lenis / lazy layout)
+  // Boot when the map section enters the viewport (or on place interaction above)
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && ready && map) {
-            map.invalidateSize();
-          }
+          if (!entry.isIntersecting) return;
+          bootMap().then(() => {
+            if (ready && map) map.invalidateSize();
+          });
+          io.disconnect();
         });
       },
-      { threshold: 0.2 },
+      { rootMargin: '200px 0px', threshold: 0.05 },
     );
     io.observe(facade);
+  } else {
+    bootMap();
   }
 }

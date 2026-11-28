@@ -460,28 +460,63 @@ Copyright ".date('Y')." . All Rights Reserved
 </html>";
 
 
-$response = $_POST["token"] ?? '';
-$ch = curl_init();
+// --- reCAPTCHA v3 (configurable; do not weaken for performance) ---
+$RECAPTCHA_SECRET = '6LdJe9YpAAAAAKbof2pp-E7LrjPYyaIIBqwG54XO';
+$RECAPTCHA_MIN_SCORE = 0.5; // raise/lower here if genuine leads are blocked or spam rises
+$RECAPTCHA_EXPECTED_ACTION = 'enquiry';
+$RECAPTCHA_ALLOWED_HOSTNAMES = [
+  'localhost',
+  '127.0.0.1',
+  'pranathiconstructions.com',
+  'www.pranathiconstructions.com',
+];
 
-curl_setopt_array($ch, [
-CURLOPT_URL => 'https://www.google.com/recaptcha/api/siteverify',
-CURLOPT_POST => true,
-CURLOPT_POSTFIELDS => [
-'secret' => '6LdJe9YpAAAAAKbof2pp-E7LrjPYyaIIBqwG54XO',
-'response' => $_POST["token"] ?? '',
-'remoteip' => $_SERVER['REMOTE_ADDR'] ?? ''
-],
-CURLOPT_RETURNTRANSFER => true
-]);
+$captchaToken = trim((string) ($_POST['token'] ?? $_POST['recaptcha_token'] ?? ''));
+$captchaOk = false;
+$captchaFailReason = 'Captcha Verification Failed';
 
-$output = curl_exec($ch);
-curl_close($ch);
+if ($captchaToken === '') {
+  $captchaFailReason = 'Captcha token missing. Please refresh and try again.';
+} else {
+  $ch = curl_init();
+  curl_setopt_array($ch, [
+    CURLOPT_URL => 'https://www.google.com/recaptcha/api/siteverify',
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => [
+      'secret' => $RECAPTCHA_SECRET,
+      'response' => $captchaToken,
+      'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
+    ],
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT => 10,
+  ]);
+  $output = curl_exec($ch);
+  curl_close($ch);
+  $json = json_decode($output);
 
-$json = json_decode($output);
+  if (!$json || empty($json->success)) {
+    $captchaFailReason = 'Captcha Verification Failed';
+  } else {
+    $hostname = strtolower((string) ($json->hostname ?? ''));
+    $action = (string) ($json->action ?? '');
+    $score = isset($json->score) ? (float) $json->score : 0.0;
+    $hostAllowed = in_array($hostname, $RECAPTCHA_ALLOWED_HOSTNAMES, true);
 
-if (!$json || empty($json->success)) {
-echo "Captcha Verification Failed";
-} else if ($json->success==true) {
+    if (!$hostAllowed) {
+      $captchaFailReason = 'Captcha hostname mismatch.';
+    } elseif ($action !== $RECAPTCHA_EXPECTED_ACTION) {
+      $captchaFailReason = 'Captcha action mismatch.';
+    } elseif ($score < $RECAPTCHA_MIN_SCORE) {
+      $captchaFailReason = 'Captcha score too low. Please try again or call sales.';
+    } else {
+      $captchaOk = true;
+    }
+  }
+}
+
+if (!$captchaOk) {
+  echo $captchaFailReason;
+} else {
 
 
 $name = str_ireplace(' ', '-', $name);

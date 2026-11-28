@@ -84,11 +84,25 @@ export function initUI() {
   const buttons = document.querySelectorAll('[data-progress]');
   const panels = document.querySelectorAll('[data-progress-panel]');
   buttons.forEach((btn) => {
+    const id = btn.dataset.progress;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', btn.classList.contains('is-active') ? 'true' : 'false');
+    btn.setAttribute('id', `progress-tab-${id}`);
+    const panel = document.querySelector(`[data-progress-panel="${id}"]`);
+    if (panel) {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', `progress-tab-${id}`);
+      btn.setAttribute('aria-controls', panel.id || `progress-panel-${id}`);
+      if (!panel.id) panel.id = `progress-panel-${id}`;
+    }
     btn.addEventListener('click', () => {
-      const id = btn.dataset.progress;
-      buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
-      panels.forEach((panel) => {
-        panel.hidden = panel.dataset.progressPanel !== id;
+      buttons.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.progressPanel !== id;
       });
     });
   });
@@ -107,7 +121,10 @@ export function initUI() {
         item.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       images.forEach((img, i) => {
-        img.classList.toggle('is-active', i === index);
+        const on = i === index;
+        img.classList.toggle('is-active', on);
+        // Decorative carousel frames only — never hide the interactive list buttons
+        img.setAttribute('aria-hidden', on ? 'false' : 'true');
       });
       const active = items[index];
       if (kicker && active) {
@@ -115,6 +132,11 @@ export function initUI() {
         if (title) kicker.textContent = title;
       }
     };
+
+    {
+      const initial = items.findIndex((item) => item.classList.contains('is-active'));
+      activate(initial >= 0 ? initial : 0);
+    }
 
     items.forEach((item) => {
       const index = Number(item.dataset.whyItem);
@@ -137,9 +159,16 @@ export function initUI() {
         item.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       images.forEach((img, i) => {
-        img.classList.toggle('is-active', i === index);
+        const on = i === index;
+        img.classList.toggle('is-active', on);
+        img.setAttribute('aria-hidden', on ? 'false' : 'true');
       });
     };
+
+    {
+      const initial = items.findIndex((item) => item.classList.contains('is-active'));
+      activateAmenity(initial >= 0 ? initial : 0);
+    }
 
     items.forEach((item) => {
       const index = Number(item.dataset.amenityItem);
@@ -168,35 +197,12 @@ export function initUI() {
   }
 }
 
+/**
+ * Analytics bootstrap.
+ * GA4 G-Y6CH04XQFZ (and Ads/FB) are owned by GTM-N3BMFQ9 — do not inject a
+ * second gtag/js for the same measurement ID (duplicate page_view).
+ * Lead events are pushed to dataLayer / gtag when GTM has provided it.
+ */
 export function initAnalytics() {
-  const id = document.body.dataset.ga4;
-  if (!id) return;
-
-  const load = () => {
-    if (window.__gaLoaded) return;
-    window.__gaLoaded = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() {
-      window.dataLayer.push(arguments);
-    };
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
-    document.head.appendChild(s);
-    window.gtag('js', new Date());
-    window.gtag('config', id, { anonymize_ip: true });
-  };
-
-  const onInteract = () => {
-    load();
-    window.removeEventListener('scroll', onInteract);
-    window.removeEventListener('pointerdown', onInteract);
-  };
-  window.addEventListener('scroll', onInteract, { once: true, passive: true });
-  window.addEventListener('pointerdown', onInteract, { once: true });
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(load, { timeout: 4000 });
-  } else {
-    setTimeout(load, 4000);
-  }
+  window.dataLayer = window.dataLayer || [];
 }

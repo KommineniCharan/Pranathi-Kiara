@@ -22,3 +22,7 @@ brochure/*.pdf
 
 # Pre-optimize image backups (recoverable from git initial commit too)
 _backup_pre_optimize/
+
+# Local audit artifacts
+lighthouse-*.json
+SEO_BASELINE_PRE_OPTIMIZE.txt
