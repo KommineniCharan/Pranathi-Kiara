@@ -1,0 +1,157 @@
+/* ========== Modern editorial aesthetics (no botanical) ========== */
+
+/* Soft film grain — luxury sites often use this for depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Large ghost section index — NVG / editorial style */
+.section-index {
+  position: absolute;
+  top: clamp(1rem, 4vw, 2.5rem);
+  right: clamp(1rem, 4vw, 3rem);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 9rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.section--ink .section-index {
+  color: var(--ivory);
+  opacity: 0.06;
+}
+
+/* Corner bracket accents */
+.frame-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 2;
+  border-color: rgba(184, 155, 94, 0.55);
+  border-style: solid;
+  border-width: 0;
+}
+
+.frame-corner--tl {
+  top: 1.25rem;
+  left: 1.25rem;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.frame-corner--br {
+  bottom: 1.25rem;
+  right: 1.25rem;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* Slim geometric divider */
+.ornament-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0 auto 1.75rem;
+  color: var(--brass);
+}
+
+.ornament-line::before,
+.ornament-line::after {
+  content: "";
+  width: min(18vw, 96px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+}
+
+.ornament-line__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: url("../assets/images/brand/favicon.png") center / contain no-repeat;
+  transform: none;
+  opacity: 0.9;
+  box-shadow: 0 0 0 1px rgba(15, 16, 13, 0.06);
+}
+
+.section--ink .ornament-line__dot {
+  box-shadow: 0 0 0 1px rgba(244, 239, 230, 0.16);
+}
+
+/* Story media — modern offset frame */
+.story__media {
+  position: relative;
+}
+
+.story__media::before {
+  content: "";
+  position: absolute;
+  inset: 1rem -1rem -1rem 1rem;
+  border: 1px solid rgba(184, 155, 94, 0.4);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Soft ambient glow behind dark sections */
+.section--ink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(184, 155, 94, 0.14), transparent 42%),
+    radial-gradient(ellipse at 88% 100%, rgba(244, 239, 230, 0.05), transparent 40%);
+  z-index: 0;
+}
+
+.section--ink > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* CTA panel modern edge line */
+.cta-panel {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: linear-gradient(145deg, #faf7f1 0%, var(--ivory) 55%, #efe8da 100%);
+  border: 1px solid rgba(15, 16, 13, 0.08);
+}
+
+.cta-panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--brass), transparent 85%);
+}
+
+
+@media (max-width: 767.98px) {
+  .section-index {
+    font-size: 4.5rem;
+    opacity: 0.035;
+  }
+
+  .frame-corner {
+    display: none;
+  }
+
+  .story__media::before {
+    inset: 0.65rem -0.65rem -0.65rem 0.65rem;
+  }
+}

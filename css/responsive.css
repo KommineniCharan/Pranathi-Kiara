@@ -1,0 +1,678 @@
+/* ========== Responsive + cross-browser ========== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: rgba(15, 16, 13, 0.08);
+}
+
+img,
+video,
+iframe,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent iOS zoom on form focus */
+input,
+select,
+textarea,
+.form-control,
+.form-select {
+  font-size: 16px;
+}
+
+button,
+.btn-kiara,
+.nav-toggle,
+.cta-bar a,
+.cta-bar button,
+.sticky-bar a,
+.sticky-bar button,
+.cta-rail__btn {
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+
+/* ---------- Tablet (≤1199px) ---------- */
+@media (max-width: 1199.98px) {
+  .container-kiara {
+    width: min(100% - 2rem, var(--container));
+  }
+
+  .display-xl {
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+  }
+
+  .display-lg {
+    font-size: clamp(2rem, 4.4vw, 3.4rem);
+  }
+}
+
+/* ---------- Tablet / small laptop (≤991px) ---------- */
+@media (max-width: 991.98px) {
+  :root {
+    --header-h: 72px; /* keep in sync with main.css mobile header */
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .site-footer {
+    padding-bottom: calc(50px + var(--sticky-h) + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Scrollable mobile menu — many nav items */
+  .nav-kiara {
+    max-height: calc(100dvh - var(--header-h) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .site-header__right .brand--pranathi {
+    display: none;
+  }
+
+  .stats__grid {
+    gap: 1rem 0.75rem;
+  }
+
+  .quick-enquiry {
+    margin-top: 2rem;
+    padding-top: 0.35rem;
+  }
+
+  .quick-enquiry__card {
+    border-radius: 16px;
+    padding: 1.15rem 1rem;
+  }
+
+  .location-split__map .map-facade,
+  .map-facade {
+    min-height: 280px;
+    height: min(48vh, 420px);
+  }
+
+  .location-list {
+    max-height: min(42vh, 360px);
+  }
+
+  .lifestyle-vista--amenities .lifestyle-vista__layout {
+    gap: 1.5rem;
+  }
+
+  .residence-meta {
+    gap: 1rem 1.25rem;
+  }
+
+  .master-plan__controls {
+    justify-content: flex-start;
+  }
+
+  .specs-layout {
+    gap: 1.5rem;
+  }
+
+  .specs-intro {
+    text-align: left;
+  }
+
+  .why-layout {
+    gap: 1.35rem;
+  }
+
+  .why-item {
+    padding: 0.85rem 0.75rem;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 1.25rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .cta-panel {
+    gap: 1.5rem;
+  }
+
+  .gallery-slide {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+}
+
+/* ---------- Phones (≤767px) ---------- */
+@media (max-width: 767.98px) {
+  :root {
+    --header-h: 70px;
+    --section-y: 60px;
+  }
+
+  .container-kiara {
+    width: min(100% - 1.25rem, var(--container));
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .display-xl {
+    font-size: clamp(1.95rem, 8.5vw, 2.55rem);
+    line-height: 1.12;
+  }
+
+  .display-lg {
+    font-size: clamp(1.65rem, 7vw, 2.05rem);
+    line-height: 1.2;
+  }
+
+  .display-md {
+    font-size: clamp(1.4rem, 5.5vw, 1.85rem);
+    line-height: 1.25;
+  }
+
+  p,
+  li,
+  .lede {
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: none;
+  }
+
+  .eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    margin-bottom: 0.75rem;
+  }
+
+  .eyebrow::before {
+    width: 18px;
+    height: 18px;
+  }
+
+  .section-index {
+    font-size: clamp(2.5rem, 16vw, 4rem);
+    opacity: 0.03;
+  }
+
+  .hero__controls {
+    bottom: 0.85rem;
+    gap: 0.65rem;
+  }
+
+  .nav-kiara {
+    top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+  }
+
+  .site-header-offset {
+    height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+  }
+
+  .stats {
+    padding: 60px 0;
+  }
+
+  .stats__intro {
+    margin-bottom: 1.25rem;
+    text-align: center;
+  }
+
+  .stats__title {
+    font-size: clamp(1.45rem, 6.5vw, 1.9rem);
+    line-height: 1.2;
+  }
+
+  .quick-enquiry__card {
+    padding: 1.1rem 0.95rem;
+  }
+
+  .quick-enquiry__lede {
+    font-size: 0.9rem;
+  }
+
+  .form-kiara--quick {
+    gap: 0.9rem;
+  }
+
+  .form-kiara--quick .quick-enquiry__fields,
+  .form-kiara--quick .quick-enquiry__row {
+    gap: 0.75rem;
+  }
+
+  .story__grid {
+    gap: 1.35rem;
+  }
+
+  .story__copy {
+    text-align: left;
+  }
+
+  .story__media {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+  }
+
+  .story__media img {
+    transform: none;
+  }
+
+  .story__more-btn {
+    font-size: 0.72rem;
+  }
+
+  .why-head {
+    text-align: left;
+    margin-bottom: 1.25rem;
+  }
+
+  .why-visual__media {
+    min-height: 280px;
+    aspect-ratio: 3 / 4;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .why-visual__overlay {
+    padding: 3.5rem 1.15rem 1.15rem;
+  }
+
+  .why-visual__kicker {
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+  }
+
+  .why-visual__place {
+    font-size: 0.7rem;
+  }
+
+  .why-item {
+    grid-template-columns: auto 1fr;
+    column-gap: 0.7rem;
+    padding: 0.85rem 0.8rem;
+  }
+
+  .why-item__no {
+    display: none;
+  }
+
+  .why-item__icon {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .why-item__copy strong {
+    font-size: 1.05rem;
+  }
+
+  .why-item__copy span {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .lifestyle-vista__title {
+    font-size: clamp(1.65rem, 7vw, 2.15rem) !important;
+    line-height: 1.2;
+  }
+
+  .lifestyle-vista__lede {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .lifestyle-vista__kicker {
+    font-size: 0.68rem;
+  }
+
+  .amenity-tile {
+    min-height: 92px;
+    padding: 0.75rem 0.45rem;
+  }
+
+  .amenity-tile__title {
+    font-size: 0.74rem;
+    line-height: 1.3;
+  }
+
+  .residence-tabs {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .residence-tabs .nav-link {
+    margin: 0;
+    padding: 0.7rem 0.85rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+  }
+
+  .residence-meta {
+    gap: 0.85rem 1rem;
+  }
+
+  .residence-meta strong {
+    font-size: 1.15rem;
+  }
+
+  .residence-meta span {
+    font-size: 0.68rem;
+  }
+
+  .plan-frame {
+    margin-inline: 0;
+    height: min(52vh, 380px);
+    padding: 0.45rem;
+  }
+
+  .location__intro {
+    text-align: left;
+  }
+
+  .location__tabs {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .location__tabs .nav-link {
+    padding: 0.7rem 0.75rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    margin: 0;
+  }
+
+  .location-list {
+    max-height: min(38vh, 300px);
+    font-size: 14px;
+  }
+
+  .map-facade {
+    min-height: 240px;
+    height: 260px;
+    border-radius: 8px;
+  }
+
+  .specs-intro {
+    text-align: left;
+  }
+
+  .specs-intro .eyebrow,
+  .specs-intro .ornament-line {
+    justify-content: flex-start;
+    margin-inline: 0;
+  }
+
+  .specs-brands {
+    justify-content: flex-start;
+  }
+
+  .specs-columns {
+    gap: 0.85rem;
+  }
+
+  .specs-column {
+    padding: 0.25rem 0.9rem;
+    border-radius: 1.15rem;
+  }
+
+  .spec-acc .accordion-button {
+    font-size: clamp(1.05rem, 4.5vw, 1.25rem);
+    padding: 0.95rem 0.1rem;
+    gap: 0.65rem;
+  }
+
+  .spec-acc .accordion-body {
+    padding: 0 0 1rem 0.15rem;
+  }
+
+  .spec-acc .accordion-body li {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .progress-slides {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-slide {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-slider__controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .faq .display,
+  #faq .display {
+    max-width: 16ch;
+  }
+
+  .cta-panel {
+    gap: 1.35rem;
+  }
+
+  .contact-meta {
+    gap: 0.85rem;
+  }
+
+  .contact-meta__label {
+    font-size: 0.64rem;
+  }
+
+  .contact-meta__value {
+    font-size: 0.9rem;
+  }
+
+  .enquiry-form__possession {
+    font-size: 0.82rem;
+  }
+
+  .enquiry-form__label {
+    font-size: 0.66rem;
+  }
+
+  .enquiry-form .form-control,
+  .enquiry-form .form-select,
+  .enquiry-form__select {
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .footer-brand__logos img {
+    height: 32px;
+  }
+
+  .footer-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .master-plan__viewer {
+    border-radius: 8px;
+  }
+
+  .master-plan__hint {
+    font-size: 0.72rem;
+  }
+
+  .cta-bar a,
+  .cta-bar button,
+  .sticky-bar a,
+  .sticky-bar button {
+    font-size: 0.82rem;
+    min-height: 48px;
+  }
+}
+
+/* ---------- Small phones (≤575px) ---------- */
+@media (max-width: 575.98px) {
+  .container-kiara {
+    width: min(100% - 1rem, var(--container));
+  }
+
+  .brand--kiara img {
+    height: 36px;
+    max-width: 118px;
+  }
+
+  .site-header__inner {
+    width: min(100% - 1rem, 1280px);
+    column-gap: 0.5rem;
+  }
+
+  .btn-kiara {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
+
+  .why-list__cta .btn-kiara,
+  .lifestyle-vista__cta .btn-kiara,
+  .residence-meta + .mt-3 .btn-kiara,
+  .mt-3 .btn-kiara,
+  .mt-4 .btn-kiara,
+  .quick-enquiry__submit,
+  #contact .btn-kiara {
+    width: 100%;
+  }
+
+  .display-lg {
+    font-size: clamp(1.5rem, 7.5vw, 1.85rem);
+  }
+
+  .lifestyle-vista__copy--amenities .lifestyle-vista__title {
+    font-size: clamp(1.55rem, 7vw, 1.95rem);
+  }
+
+  .lifestyle-vista--amenities .lifestyle-vista__layout {
+    padding-inline: 1rem;
+  }
+
+  .amenities-hover-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .amenity-tile {
+    min-height: 88px;
+  }
+
+  .amenity-tile__svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .why-visual__media {
+    min-height: 260px;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .plan-frame {
+    height: min(48vh, 340px);
+  }
+
+  .enquiry-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-kiara.form-kiara--quick .form-control,
+  .form-kiara.form-kiara--quick .form-select {
+    min-height: 2.9rem;
+    padding: 0.75rem 0.85rem;
+  }
+
+  .spec-acc__toggle {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .cta-bar,
+  .sticky-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cta-bar a,
+  .cta-bar button,
+  .sticky-bar a,
+  .sticky-bar button {
+    font-size: 0.8rem;
+    padding-inline: 0.35rem;
+  }
+}
+
+/* ---------- Landscape phones ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    /* Keep full banner readable in landscape — use tablet/desktop asset ratio */
+    aspect-ratio: 1200 / 675;
+    max-height: none;
+  }
+
+  .nav-kiara {
+    max-height: calc(100dvh - var(--header-h));
+  }
+
+  .why-visual__media {
+    min-height: 220px;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ---------- Reduced motion already in main; ensure transforms don't trap ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-slider__track,
+  .hero__slide img,
+  .amenity-tile {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .site-header,
+  .cta-rail,
+  .cta-bar,
+  .sticky-bar,
+  .preloader,
+  .cursor,
+  .nav-toggle,
+  .hero__controls,
+  .gallery-slider__controls {
+    display: none !important;
+  }
+
+  body {
+    padding: 0;
+    background: #fff;
+    color: #000;
+  }
+
+  .section {
+    padding-block: 1rem;
+    break-inside: avoid;
+  }
+}

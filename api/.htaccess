@@ -1,0 +1,6 @@
+# Allow enquiry endpoint; deny config and vendor browsing
+<FilesMatch "^(config\.php|config\.sample\.php)$">
+  Require all denied
+</FilesMatch>
+
+Options -Indexes

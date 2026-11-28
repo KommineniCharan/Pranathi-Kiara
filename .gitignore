@@ -1,0 +1,24 @@
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Secrets
+api/config.php
+.env
+.env.*
+
+# Lead data (keep folder, ignore contents except htaccess)
+leads/*
+!leads/.htaccess
+
+# Optional local brochure binary
+brochure/*.pdf
+
+# Temp / tooling
+*.tmp.webp
+*.opt.webp
+
+# Pre-optimize image backups (recoverable from git initial commit too)
+_backup_pre_optimize/

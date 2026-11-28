@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.pranathiconstructions.com/kiara/sitemap.xml
