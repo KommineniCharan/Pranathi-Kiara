@@ -1,6 +1,8 @@
 <input type="hidden" name="utm_source" value="<?php echo htmlspecialchars($utm_source); ?>">
 <input type="hidden" name="utm_medium" value="<?php echo htmlspecialchars($utm_medium); ?>">
 <input type="hidden" name="utm_campaign" value="<?php echo htmlspecialchars($utm_campaign); ?>">
+<input type="hidden" name="utm_adgroup_name" value="<?php echo htmlspecialchars($utm_adgroup_name); ?>">
+<input type="hidden" name="utm_keyword" value="<?php echo htmlspecialchars($utm_keyword); ?>">
 <input type="hidden" name="utm_term" value="<?php echo htmlspecialchars($utm_term); ?>">
 <input type="hidden" name="keyword" value="<?php echo htmlspecialchars($keyword); ?>">
 <input type="hidden" name="matchtype" value="<?php echo htmlspecialchars($matchtype); ?>">

@@ -17,6 +17,8 @@ function params() {
     utm_source: q.get('utm_source') || '',
     utm_medium: q.get('utm_medium') || '',
     utm_campaign: q.get('utm_campaign') || '',
+    utm_adgroup_name: q.get('utm_adgroup_name') || '',
+    utm_keyword: q.get('utm_keyword') || '',
     utm_term: q.get('utm_term') || '',
     keyword: q.get('keyword') || '',
     matchtype: q.get('matchtype') || '',

@@ -11,15 +11,17 @@ $phone       = isset($_POST['phone']) ? trim($_POST['phone']) : '';
 $location    = isset($_POST['location']) ? trim($_POST['location']) : (isset($_POST['interested']) ? trim($_POST['interested']) : '');
 $flattype    = isset($_POST['flattype']) ? trim($_POST['flattype']) : (isset($_POST['interested']) ? trim($_POST['interested']) : '');
 $budget      = isset($_POST['budget']) ? trim($_POST['budget']) : (isset($_POST['configuration']) ? trim($_POST['configuration']) : '');
-$utm_source   = isset($_POST['utm_source']) ? trim($_POST['utm_source']) : '';
-$utm_medium   = isset($_POST['utm_medium']) ? trim($_POST['utm_medium']) : '';
-$utm_campaign = isset($_POST['utm_campaign']) ? trim($_POST['utm_campaign']) : '';
-$utm_term     = isset($_POST['utm_term']) ? trim($_POST['utm_term']) : '';
-$keyword      = isset($_POST['keyword']) ? trim($_POST['keyword']) : '';
-$matchtype    = isset($_POST['matchtype']) ? trim($_POST['matchtype']) : '';
-$device       = isset($_POST['device']) ? trim($_POST['device']) : '';
-$SRD_val      = isset($_POST['SRD_val']) ? trim($_POST['SRD_val']) : '';
-$fullurl      = isset($_POST['fullurl']) ? trim($_POST['fullurl']) : '';
+$utm_source        = isset($_POST['utm_source']) ? trim($_POST['utm_source']) : '';
+$utm_medium        = isset($_POST['utm_medium']) ? trim($_POST['utm_medium']) : '';
+$utm_campaign      = isset($_POST['utm_campaign']) ? trim($_POST['utm_campaign']) : '';
+$utm_adgroup_name  = isset($_POST['utm_adgroup_name']) ? trim($_POST['utm_adgroup_name']) : '';
+$utm_keyword       = isset($_POST['utm_keyword']) ? trim($_POST['utm_keyword']) : '';
+$utm_term          = isset($_POST['utm_term']) ? trim($_POST['utm_term']) : '';
+$keyword           = isset($_POST['keyword']) ? trim($_POST['keyword']) : '';
+$matchtype         = isset($_POST['matchtype']) ? trim($_POST['matchtype']) : '';
+$device            = isset($_POST['device']) ? trim($_POST['device']) : '';
+$SRD_val           = isset($_POST['SRD_val']) ? trim($_POST['SRD_val']) : '';
+$fullurl           = isset($_POST['fullurl']) ? trim($_POST['fullurl']) : '';
 
 
 if($email && $phone)
@@ -391,6 +393,29 @@ height: auto !important;
 </td>
 </tr>
 
+<tr>
+<td height='20'></td>
+</tr>
+
+<tr>
+<td mc:edit='subtitle1' class='main-subheader' style='color: #555; font-size: 13px; font-weight: normal; font-family: Helvetica, Arial, sans-serif;'>
+<multiline>
+<i>UTM Adgroup Name: ".$utm_adgroup_name."</i>
+</multiline>
+</td>
+</tr>
+
+<tr>
+<td height='20'></td>
+</tr>
+
+<tr>
+<td mc:edit='subtitle1' class='main-subheader' style='color: #555; font-size: 13px; font-weight: normal; font-family: Helvetica, Arial, sans-serif;'>
+<multiline>
+<i>UTM Keyword: ".$utm_keyword."</i>
+</multiline>
+</td>
+</tr>
 
 <tr>
 <td height='20'></td>
@@ -531,6 +556,9 @@ if (!empty($flattype)) { $comments[] = "Flat Type: " . $flattype; }
 if (!empty($countryCode)) { $comments[] = "Country Code: " . $countryCode; }
 if (!empty($fullurl)) { $comments[] = "Full URL: " . $fullurl; }
 if (!empty($keyword)) { $comments[] = "Keyword: " . $keyword; }
+if (!empty($utm_keyword)) { $comments[] = "UTM Keyword: " . $utm_keyword; }
+if (!empty($utm_adgroup_name)) { $comments[] = "UTM Adgroup: " . $utm_adgroup_name; }
+if (!empty($utm_campaign)) { $comments[] = "UTM Campaign: " . $utm_campaign; }
 if (!empty($utm_term)) { $comments[] = "UTM Term: " . $utm_term; }
 if (!empty($utm_medium)) { $comments[] = "UTM Medium: " . $utm_medium; }
 if (!empty($device)) { $comments[] = "Device: " . $device; }
