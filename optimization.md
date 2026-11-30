@@ -69,6 +69,51 @@ For Kiara, the audits showed:
 5. Set explicit `width` and `height` (or stable `aspect-ratio`) to prevent CLS.
 6. Never lazy-load the LCP image. Use `fetchpriority="high"` only on the real LCP image.
 
+**Example steps:**
+
+1. Open Chrome DevTools → Network → Img, reload on mobile emulation, note oversized files.
+2. Convert with a tool/script (Squoosh, cwebp, or a project script like `tools/optimize-banners.php`).
+3. Export sizes, for example:
+   - mobile: `banner1-m.webp` (~480×800)
+   - tablet: `banner1-t.webp`
+   - desktop: `banner1-d.webp` / `banner1-l.webp`
+4. Wire HTML like this:
+
+```html
+<picture>
+  <source type="image/webp" media="(max-width: 575.98px)" srcset="assets/images/banners/banner1-m.webp">
+  <source type="image/webp" media="(max-width: 991.98px)" srcset="assets/images/banners/banner1-t.webp">
+  <source type="image/webp" srcset="assets/images/banners/banner1-d.webp">
+  <source media="(max-width: 575.98px)" srcset="assets/images/banners/banner1-m.jpg">
+  <img
+    src="assets/images/banners/banner1-m.webp"
+    alt="Project hero"
+    width="480"
+    height="800"
+    fetchpriority="high"
+    decoding="async"
+    id="heroImage"
+  >
+</picture>
+```
+
+5. For gallery thumbs (below the fold):
+
+```html
+<a href="assets/images/gallery/1.webp" data-pswp-width="1080" data-pswp-height="1350">
+  <img
+    src="assets/images/gallery/thumbs/1.webp"
+    alt="Gallery image 1"
+    width="800"
+    height="1000"
+    loading="lazy"
+    decoding="async"
+  >
+</a>
+```
+
+6. Re-check Network: on a 390px viewport you should see **only** the mobile hero WebP, not desktop files.
+
 ### Step 3 — Fix the hero (LCP)
 
 **What we did:**
@@ -86,6 +131,57 @@ For Kiara, the audits showed:
 2. Make sure only one hero asset is fetched for the current viewport.
 3. Remove overlays, fades, filters, and preloader coverage from the LCP path.
 4. Keep hero visible with plain HTML/CSS — no GSAP required for first paint.
+
+**Example steps:**
+
+1. In Lighthouse → Details → “Largest Contentful Paint element”, confirm it is the hero `<img>`.
+2. Add media-scoped preloads (only one should match):
+
+```html
+<link rel="preload" as="image" type="image/webp"
+      href="assets/images/banners/banner1-m.webp"
+      media="(max-width: 575.98px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp"
+      href="assets/images/banners/banner1-t.webp"
+      media="(min-width: 576px) and (max-width: 991.98px)" fetchpriority="high">
+```
+
+3. Skip preloader on mobile immediately after the preloader markup:
+
+```html
+<div class="preloader" id="preloader" aria-hidden="true">...</div>
+<script>
+(function () {
+  var p = document.getElementById('preloader');
+  if (!p) return;
+  if (window.matchMedia('(max-width: 991.98px)').matches) {
+    p.classList.add('is-done');
+  }
+})();
+</script>
+```
+
+4. Disable filters / zoom on mobile CSS:
+
+```css
+@media (max-width: 991.98px) {
+  .hero__slide { transition: none; }
+  .hero__slide img {
+    transform: none;
+    filter: none;
+    will-change: auto;
+  }
+  .hero__slide.is-active img { animation: none; }
+  .preloader.is-done { display: none; }
+}
+```
+
+5. Delay hero autoplay so slide 1 stays stable during LCP measurement:
+
+```js
+// start autoplay only after ~10s, not immediately
+setTimeout(start, 10000);
+```
 
 ### Step 4 — Defer JavaScript and third parties
 
@@ -108,6 +204,62 @@ For Kiara, the audits showed:
 4. Do not bind heavy loaders to `scroll` if you care about Lighthouse lab scores.
 5. Remember: `requestIdleCallback` timeout ≠ delay.
 
+**Example steps:**
+
+1. Make a table of scripts: GTM, chat, reCAPTCHA, GSAP, map, lightbox — mark each “needed for first paint?” → almost all are **No**.
+2. Delay GTM on the landing page with a **real** delay + optional first gesture (keep thank-you immediate):
+
+```js
+function injectGtm() { /* standard GTM snippet */ }
+
+// Landing page only:
+function schedule() {
+  setTimeout(function () {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(injectGtm, { timeout: 2000 });
+    } else {
+      injectGtm();
+    }
+  }, 8000); // true minimum delay
+}
+['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
+  window.addEventListener(ev, injectGtm, { once: true, passive: true });
+});
+window.addEventListener('load', schedule, { once: true });
+```
+
+3. Load chat the same way (gesture or late fallback). **Do not** use `scroll` as the trigger.
+4. Load reCAPTCHA only when the user focuses/submits a form:
+
+```js
+async function loadRecaptcha(siteKey) {
+  if (window.grecaptcha?.execute) return window.grecaptcha;
+  await new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = `https://www.google.com/recaptcha/api.js?render=${siteKey}`;
+    s.onload = resolve;
+    document.head.appendChild(s);
+  });
+  return window.grecaptcha;
+}
+// call inside submit handler, then grecaptcha.execute(siteKey, { action: 'enquiry' })
+```
+
+5. Boot animation libraries after interaction (or late timeout):
+
+```js
+const bootMotion = async () => {
+  await loadScript('vendor/gsap/gsap.min.js');
+  await loadScript('vendor/gsap/ScrollTrigger.min.js');
+  await loadScript('vendor/lenis/lenis.min.js');
+  initMotion();
+};
+window.addEventListener('pointerdown', bootMotion, { once: true });
+setTimeout(() => bootMotion(), 12000);
+```
+
+6. Load map/lightbox only when needed (IntersectionObserver / click).
+
 ### Step 5 — CSS and fonts
 
 **What we did:**
@@ -125,6 +277,41 @@ For Kiara, the audits showed:
 3. Defer decorative / framework CSS that is not needed for first paint.
 4. Preload only fonts actually used above the fold.
 
+**Example steps:**
+
+1. Inline a small critical block in `<head>` for header + hero + mobile CTA (enough for first paint).
+2. Keep core layout CSS sync if deferring it causes CLS:
+
+```html
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/responsive.css">
+```
+
+3. Defer decorative / framework CSS:
+
+```html
+<link rel="stylesheet" href="css/premium.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css" media="print" onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="css/premium.css">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+</noscript>
+```
+
+4. Add tiny stubs for components that must not flash incorrectly while Bootstrap CSS loads (`.collapse`, `.modal`, `.tab-pane`, etc.).
+5. Load fonts with fewer weights + swap:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap"
+  media="print" onload="this.media='all'">
+```
+
+6. After deferring CSS, re-run Lighthouse and watch **CLS**. If CLS jumps, put the layout-critical sheet back to sync.
+
 ### Step 6 — Network / server
 
 **What we did:**
@@ -138,6 +325,40 @@ For Kiara, the audits showed:
 1. Check response headers with `Content-Encoding: br` or `gzip`.
 2. Cache immutable assets (`css`, `js`, `webp`, fonts) with long `max-age`.
 3. Separate localhost findings from production findings in every report.
+
+**Example steps:**
+
+1. Check production vs local headers:
+
+```bash
+curl.exe -sI -H "Accept-Encoding: gzip, br" "https://your-site.com/css/main.css"
+curl.exe -sI -H "Accept-Encoding: gzip, br" "http://localhost/project/css/main.css"
+```
+
+Look for `Content-Encoding: br` or `gzip`.
+
+2. Enable compression + long cache in Apache `.htaccess` (example):
+
+```apache
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|webp|jpg|jpeg|png|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+```
+
+3. If localhost still shows no compression, treat that as an environment limit — verify again on production before claiming a server win.
 
 ### Step 7 — Accessibility, SEO, Best Practices
 
@@ -153,6 +374,27 @@ For Kiara, the audits showed:
 1. After every performance change, re-check Accessibility + SEO scores.
 2. Fix contrast, labels, alt text, heading order, and keyboard access.
 3. Treat Best Practices failures carefully: many are GTM/third-party or HTTPS/production issues, not first-party code.
+
+**Example steps:**
+
+1. Re-run Lighthouse Accessibility + SEO after each performance batch.
+2. Fix common first-party issues:
+   - low contrast buttons (example: WhatsApp green darkened until ratio ≥ 4.5:1)
+   - missing `alt` / empty buttons without `aria-label`
+   - focusable elements inside `aria-hidden="true"` (set `tabindex="-1"` on hidden gallery slides)
+3. Keep SEO tags intact and verify:
+
+```html
+<link rel="canonical" href="https://www.example.com/landing/">
+<meta name="description" content="...">
+<meta property="og:title" content="...">
+<script type="application/ld+json">{ ... }</script>
+```
+
+4. Classify Best Practices failures before coding:
+   - first-party console error → fix in repo
+   - GTM/FB cookie / third-party script → document for GTM console
+   - HTTP on localhost → expected in local lab; confirm HTTPS on production
 
 ### Step 8 — Verify functionality (mandatory)
 
@@ -233,6 +475,15 @@ Do **not** remove these for score. Optimize load timing only.
 6. Reserve dimensions to keep CLS near 0.
 7. Do not download desktop heroes on mobile.
 
+**Example steps:**
+
+1. Lighthouse → note LCP URL (example: `/images/hero-desktop.jpg` at 1.4 MB).
+2. Create `/images/hero-m.webp` (~100 KB) and `/images/hero-d.webp`.
+3. Replace the hero markup with `<picture>` + mobile-first `img src`.
+4. Add one media-scoped preload for the active breakpoint.
+5. Change gallery grid images to `thumbs/*.webp` + `loading="lazy"`.
+6. Reload mobile Network panel and confirm desktop hero is **not** requested.
+
 ### E. Script rules (every project)
 
 1. Landing page: delay GTM / chat / pixels until idle or first interaction when safe.
@@ -243,6 +494,15 @@ Do **not** remove these for score. Optimize load timing only.
 6. Avoid scroll-triggered third-party boots in lab testing.
 7. Use a real `setTimeout` when you need a minimum delay; do not rely on `requestIdleCallback` timeout alone.
 
+**Example steps:**
+
+1. Search the codebase for `googletagmanager`, `gtag`, `fbevents`, chat loader, `grecaptcha`, `gsap`.
+2. Move landing-page GTM inject behind `setTimeout(..., 8000)` + first user gesture.
+3. On thank-you pages, call `injectGtm()` immediately.
+4. Replace head `<script src="recaptcha/api.js">` with load-on-submit.
+5. Replace eager `import gsap` boot with interaction/late timeout boot.
+6. Re-audit: TBT should drop; thank-you conversion tags should still fire.
+
 ### F. CSS rules (every project)
 
 1. Inline truly critical first-viewport CSS.
@@ -250,6 +510,14 @@ Do **not** remove these for score. Optimize load timing only.
 3. Defer decorative / unused framework CSS.
 4. Remove expensive filters / backdrop-filters from the LCP element on mobile.
 5. Re-test CLS after every CSS deferral.
+
+**Example steps:**
+
+1. View page source → identify CSS files loaded in `<head>`.
+2. Keep 1–3 layout sheets sync; defer the rest with `media="print" onload="this.media='all'"`.
+3. Paste a minimal critical CSS block for header/hero before those links.
+4. Remove `filter:` / heavy animation from the LCP image on mobile.
+5. Run Lighthouse → if CLS > 0.1, restore the sheet that reserves layout.
 
 ### G. Reporting rules (every project)
 
